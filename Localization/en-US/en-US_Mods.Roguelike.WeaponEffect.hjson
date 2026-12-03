@@ -18,3 +18,7 @@ Effect14:
 	'''
 Effect15: Increases critical damage by 100%
 Effect16: Increases crticial strike chance by 40%
+Effect17: Increases melee damage by 40% and crit chance by 12%
+Effect18: Increases range damage by 40% and crit chance by 12%
+Effect19: Increases magic damage by 40% and crit chance by 12%
+Effect20: Increases summon damage by 100%

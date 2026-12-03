@@ -26,12 +26,12 @@ internal class TheGear : ModItem {
 	int CurrentItemTexture = 0;
 	public override void ModifyTooltips(List<TooltipLine> tooltips) {
 		string text = "";
-		if (RogueLikeWorldGen.BiomeZone[Bid.ShrineOfOffering].Where(re => re.Contains(Main.LocalPlayer.position.ToTileCoordinates())).Any()) {
-			text = "Made an offer and you shall receive";
-		}
-		if (RogueLikeWorldGen.BiomeZone[Bid.Dungeon].Where(re => re.Contains(Main.LocalPlayer.position.ToTileCoordinates())).Any()) {
-			text = "Powerful curses present here. Best to leave soon";
-		}
+		//if (RogueLikeWorldGen.BiomeZone[Bid.ShrineOfOffering].Where(re => re.Contains(Main.LocalPlayer.position.ToTileCoordinates())).Any()) {
+		//	text = "Made an offer and you shall receive";
+		//}
+		//if (RogueLikeWorldGen.BiomeZone[Bid.Dungeon].Where(re => re.Contains(Main.LocalPlayer.position.ToTileCoordinates())).Any()) {
+		//	text = "Powerful curses present here. Best to leave soon";
+		//}
 		if (NPC.downedMoonlord) {
 			text = "There are more to be discover...";
 		}

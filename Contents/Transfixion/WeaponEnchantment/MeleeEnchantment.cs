@@ -2121,3 +2121,140 @@ public class BeamSword : ModEnchantment {
 		}
 	}
 }
+public class Seedler : ModEnchantment {
+	public override void SetDefaults() {
+		ItemIDType = ItemID.Seedler;
+	}
+	public override void UpdateHeldItem(int index, Item item, EnchantmentGlobalItem globalItem, Player player) {
+		if (player.ItemAnimationJustStarted) {
+			if (OutroEffectSystem.Get_WeaponType_WeaponTag[item.type].Contains(WeaponTag.Sword)) {
+				Vector2 vel = (Main.MouseWorld - player.Center).SafeNormalize(Vector2.Zero) * 15;
+				Projectile.NewProjectile(player.GetSource_ItemUse(item), player.Center, vel, ProjectileID.SeedlerNut, player.GetWeaponDamage(item) + 10, 1f, player.whoAmI);
+			}
+		}
+		globalItem.Item_Counter1[index] = ModUtils.CountDown(globalItem.Item_Counter1[index]);
+	}
+	public override void Shoot(int index, Player player, EnchantmentGlobalItem globalItem, Item item, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback) {
+		if (!OutroEffectSystem.Get_WeaponType_WeaponTag[item.type].Contains(WeaponTag.Sword) && globalItem.Item_Counter1[index] <= 0) {
+			globalItem.Item_Counter1[index] = PlayerStatsHandle.WE_CoolDown(player, 180);
+			Vector2 vel = (Main.MouseWorld - player.Center).SafeNormalize(Vector2.Zero) * 15;
+			Projectile.NewProjectile(player.GetSource_ItemUse(item), player.Center, vel, ProjectileID.SeedlerNut, player.GetWeaponDamage(item) + 10, 1f, player.whoAmI);
+		}
+	}
+}
+public class PaladinHammer : ModEnchantment {
+	public override void SetDefaults() {
+		ItemIDType = ItemID.PaladinsHammer;
+	}
+	public override void UpdateHeldItem(int index, Item item, EnchantmentGlobalItem globalItem, Player player) {
+		globalItem.Item_Counter1[index] = ModUtils.CountDown(globalItem.Item_Counter1[index]);
+	}
+	public override void OnHitNPCWithItem(int index, Player player, EnchantmentGlobalItem globalItem, Item item, NPC target, NPC.HitInfo hit, int damageDone) {
+		if (globalItem.Item_Counter1[index] > 0) {
+			return;
+		}
+		if (Main.rand.NextBool(4)) {
+			globalItem.Item_Counter1[index] = PlayerStatsHandle.WE_CoolDown(player, ModUtils.ToSecond(5));
+			Projectile.NewProjectile(player.GetSource_ItemUse(item), player.Center, -Vector2.UnitY.Vector2RotateByRandom(40) * Main.rand.NextFloat(4, 7), ModContent.ProjectileType<Enchantment_PaladinHammer>(), player.GetWeaponDamage(item) * 2, 10, player.whoAmI, ai2: MathHelper.ToRadians(180));
+		}
+	}
+	public override void OnHitNPCWithProj(int index, Player player, EnchantmentGlobalItem globalItem, Projectile proj, NPC target, NPC.HitInfo hit, int damageDone) {
+		if (globalItem.Item_Counter1[index] > 0) {
+			return;
+		}
+		if (Main.rand.NextBool(4)) {
+			globalItem.Item_Counter1[index] = PlayerStatsHandle.WE_CoolDown(player, ModUtils.ToSecond(5));
+			Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), player.Center, -Vector2.UnitY.Vector2RotateByRandom(40) * Main.rand.NextFloat(4, 7), ModContent.ProjectileType<Enchantment_PaladinHammer>(), player.GetWeaponDamage(player.HeldItem) * 2, 10, player.whoAmI, ai2: MathHelper.ToRadians(90));
+		}
+	}
+	public class Enchantment_PaladinHammer : ModProjectile {
+		public override string Texture => ModUtils.GetVanillaTexture<Projectile>(ProjectileID.PaladinsHammerFriendly);
+		public override void SetStaticDefaults() {
+			ProjectileID.Sets.TrailCacheLength[Type] = 25;
+			ProjectileID.Sets.TrailingMode[Type] = 2;
+		}
+		public override void SetDefaults() {
+			Projectile.width = Projectile.height = 32;
+			Projectile.tileCollide = false;
+			Projectile.penetrate = -1;
+			Projectile.usesLocalNPCImmunity = true;
+			Projectile.localNPCHitCooldown = 20;
+			Projectile.ignoreWater = true;
+			Projectile.timeLeft = 300;
+			Projectile.friendly = true;
+		}
+		Vector2 towardTo = Vector2.Zero;
+		public float Delay_Counter { get => Projectile.ai[0]; set => Projectile.ai[0] = value; }
+		public float AccelerationValue { get => Projectile.ai[1]; set => Projectile.ai[1] = value; }
+		public override void AI() {
+			Projectile.rotation += Projectile.ai[2];
+			if (++Delay_Counter <= 120) {
+				Projectile.ai[2] *= .96f;
+				Projectile.velocity *= .98f;
+				return;
+			}
+			if (towardTo == Vector2.Zero) {
+				Projectile.ai[2] = 0;
+				towardTo = Main.MouseWorld;
+			}
+			if (AccelerationValue < 25) {
+				AccelerationValue += .01f;
+				AccelerationValue *= 1.1f;
+			}
+			else {
+				AccelerationValue = 25;
+			}
+			Projectile.ai[2] = MathHelper.ToRadians(AccelerationValue * 2);
+			Projectile.velocity = (towardTo - Projectile.Center).SafeNormalize(Vector2.Zero) * AccelerationValue;
+			towardTo += Projectile.velocity;
+		}
+		public override void PostAI() {
+			Player player = Main.player[Projectile.owner];
+			if (!Projectile.Center.IsCloseToPosition(player.Center, 2500)) {
+				Projectile.Kill();
+			}
+		}
+		public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone) {
+
+		}
+		public override bool PreDraw(ref Color lightColor) {
+			Main.instance.LoadProjectile(ProjectileID.PaladinsHammerFriendly);
+			Texture2D texture = TextureAssets.Projectile[Type].Value;
+			Vector2 origin = texture.Size() * .5f;
+			Vector2 drawpos = Projectile.Center - Main.screenPosition;
+			Projectile.DrawTrail(Color.White with { A = 0 });
+			Main.EntitySpriteDraw(texture, drawpos, null, lightColor, Projectile.rotation, origin, Projectile.scale + .1f, SpriteEffects.None);
+			return false;
+		}
+	}
+}
+public class TheHorsemanBlade : ModEnchantment {
+	public override void SetDefaults() {
+		ItemIDType = ItemID.TheHorsemansBlade;
+	}
+}
+public class ChristmasTreeSword : ModEnchantment {
+	public override void SetDefaults() {
+		ItemIDType = ItemID.ChristmasTreeSword;
+	}
+}
+public class InfluxWaver : ModEnchantment {
+	public override void SetDefaults() {
+		ItemIDType = ItemID.InfluxWaver;
+	}
+}
+public class TerraBlade : ModEnchantment {
+	public override void SetDefaults() {
+		ItemIDType = ItemID.TerraBlade;
+	}
+}
+public class StarWrath : ModEnchantment {
+	public override void SetDefaults() {
+		ItemIDType = ItemID.StarWrath;
+	}
+}
+public class Meowmere : ModEnchantment {
+	public override void SetDefaults() {
+		ItemIDType = ItemID.Meowmere;
+	}
+}

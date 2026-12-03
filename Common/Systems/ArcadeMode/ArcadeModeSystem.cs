@@ -269,6 +269,23 @@ public class ArcadeMode_GlobalNPC : GlobalNPC {
 			case NPCID.CursedHammer:
 			case NPCID.CrimsonAxe:
 			case NPCID.IceElemental:
+			case NPCID.HellArmoredBones:
+			case NPCID.HellArmoredBonesMace:
+			case NPCID.HellArmoredBonesSpikeShield:
+			case NPCID.HellArmoredBonesSword:
+			case NPCID.BlueArmoredBones:
+			case NPCID.BlueArmoredBonesMace:
+			case NPCID.BlueArmoredBonesNoPants:
+			case NPCID.BlueArmoredBonesSword:
+			case NPCID.RustyArmoredBonesAxe:
+			case NPCID.RustyArmoredBonesFlail:
+			case NPCID.RustyArmoredBonesSword:
+			case NPCID.RustyArmoredBonesSwordNoArmor:
+			case NPCID.SkeletonArcher:
+			case NPCID.ArmoredSkeleton:
+			case NPCID.EyeballFlyingFish:
+			case NPCID.Lavabat:
+			case NPCID.RedDevil:
 				return 10;
 			default:
 				return 0;
@@ -282,6 +299,8 @@ public class ArcadeMode_GlobalNPC : GlobalNPC {
 			case NPCID.DoctorBones:
 			case NPCID.IceGolem:
 			case NPCID.SkeletronHand:
+			case NPCID.BloodEelHead:
+			case NPCID.GoblinShark:
 				return 500;
 			default:
 				return 0;
@@ -343,8 +362,23 @@ public class ArcadeMode_GlobalNPC : GlobalNPC {
 			case NPCID.IceBat:
 			case NPCID.SnowFlinx:
 			case NPCID.UndeadViking:
-			case NPCID.IceGolem:
-			case NPCID.Deerclops:
+			case NPCID.Skeleton:
+			case NPCID.AngryBones:
+			case NPCID.AngryBonesBig:
+			case NPCID.AngryBonesBigHelmet:
+			case NPCID.AngryBonesBigMuscle:
+			case NPCID.DarkCaster:
+			case NPCID.CursedSkull:
+			case NPCID.BloodZombie:
+			case NPCID.Drippler:
+			case NPCID.WanderingEye:
+			case NPCID.FireImp:
+			case NPCID.LavaSlime:
+			case NPCID.Demon:
+			case NPCID.HellArmoredBones:
+			case NPCID.HellArmoredBonesMace:
+			case NPCID.HellArmoredBonesSpikeShield:
+			case NPCID.HellArmoredBonesSword:
 				return 1;
 			default:
 				return 0;

@@ -108,7 +108,6 @@ internal class UniversalSystem : ModSystem {
 	public static bool EnchantingState = false;
 	public TimeSpan timeBeatenTheGame = TimeSpan.Zero;
 	public override void Load() {
-		GivenBossSpawnItem = new();
 		//UI stuff
 		if (!Main.dedServ) {
 			//Mod custom UI
@@ -155,7 +154,6 @@ internal class UniversalSystem : ModSystem {
 
 	public override void Unload() {
 		PlayerStatsTabletUI.InfoShowToItem = null;
-		GivenBossSpawnItem = null;
 
 		DivineHammer_uiState = null;
 		perkUIstate = null;
@@ -373,7 +371,6 @@ internal class UniversalSystem : ModSystem {
 	public void DeactivateUI() {
 		user2ndInterface.SetState(null);
 	}
-	public List<int> GivenBossSpawnItem = new List<int>();
 	public List<int> ListOfBossKilled = new List<int>();
 	public int Count_BossKill = 0;
 	public string UniqueWorldPlayerID = "";
@@ -381,7 +378,6 @@ internal class UniversalSystem : ModSystem {
 		ListOfBossKilled.Clear();
 	}
 	public override void SaveWorldData(TagCompound tag) {
-		tag["GivenBossSpawnItem"] = GivenBossSpawnItem;
 		tag["ListOfBossKilled"] = ListOfBossKilled;
 		tag["Count_BossKill"] = Count_BossKill;
 		if (timeBeatenTheGame != TimeSpan.Zero) {
@@ -389,7 +385,6 @@ internal class UniversalSystem : ModSystem {
 		}
 	}
 	public override void LoadWorldData(TagCompound tag) {
-		GivenBossSpawnItem = tag.Get<List<int>>("GivenBossSpawnItem");
 		ListOfBossKilled = tag.Get<List<int>>("ListOfBossKilled");
 		Count_BossKill = tag.Get<int>("Count_BossKill");
 		UniqueWorldPlayerID = tag.Get<string>("UniqueID");

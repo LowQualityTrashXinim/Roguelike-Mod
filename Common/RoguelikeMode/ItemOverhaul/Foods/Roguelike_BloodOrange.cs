@@ -35,6 +35,9 @@ public class Roguelike_BloodOrange_ModPlayer : ModPlayer {
 		HitEffect(target);
 	}
 	private void HitEffect(NPC npc) {
+		if (!BloodOrange) {
+			return;
+		}
 		if (Main.rand.NextFloat() <= .05f) {
 			npc.AddBuff(BuffID.Bleeding, ModUtils.ToSecond(Main.rand.Next(5, 11)));
 		}

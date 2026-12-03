@@ -374,41 +374,59 @@ public static class ArcadeMode_Database {
 			//Underworld raid
 			case 51:
 				Wave = new ArcadeMode_Wave(300, ModUtils.ToSecond(15), 15, 100);
-				Wave.Set_NPCpool([NPCID.FireImp, NPCID.LavaSlime, NPCID.Demon]);
+				Wave.Set_NPCpool([NPCID.FireImp, NPCID.LavaSlime, NPCID.Demon, NPCID.HellArmoredBones, NPCID.HellArmoredBonesMace, NPCID.HellArmoredBonesSpikeShield, NPCID.HellArmoredBonesSword]);
 				Wave.Set_RareNPCpool([NPCID.Lavabat, NPCID.RedDevil], .35f);
 				break;
 			case 52:
 				Wave = new ArcadeMode_Wave(240, ModUtils.ToSecond(15), 15, 100);
-				Wave.Set_NPCpool([NPCID.FireImp, NPCID.LavaSlime, NPCID.Demon]);
+				Wave.Set_NPCpool([NPCID.FireImp, NPCID.LavaSlime, NPCID.Demon, NPCID.HellArmoredBones, NPCID.HellArmoredBonesMace, NPCID.HellArmoredBonesSpikeShield, NPCID.HellArmoredBonesSword]);
 				Wave.Set_RareNPCpool([NPCID.Lavabat, NPCID.RedDevil], .35f);
 				break;
 			case 53:
 				Wave = new ArcadeMode_Wave(180, ModUtils.ToSecond(15), 15, 100);
-				Wave.Set_NPCpool([NPCID.FireImp, NPCID.LavaSlime, NPCID.Demon]);
+				Wave.Set_NPCpool([NPCID.FireImp, NPCID.LavaSlime, NPCID.Demon, NPCID.HellArmoredBones, NPCID.HellArmoredBonesMace, NPCID.HellArmoredBonesSpikeShield, NPCID.HellArmoredBonesSword]);
 				Wave.Set_RareNPCpool([NPCID.Lavabat, NPCID.RedDevil], .35f);
 				break;
 			case 54:
 				Wave = new ArcadeMode_Wave(150, ModUtils.ToSecond(30), 15, 100);
-				Wave.Set_NPCpool([NPCID.FireImp, NPCID.LavaSlime, NPCID.Demon]);
+				Wave.Set_NPCpool([NPCID.FireImp, NPCID.LavaSlime, NPCID.Demon, NPCID.HellArmoredBones, NPCID.HellArmoredBonesMace, NPCID.HellArmoredBonesSpikeShield, NPCID.HellArmoredBonesSword]);
 				Wave.Set_RareNPCpool([NPCID.Lavabat, NPCID.RedDevil], .35f);
 				break;
 			case 55:
 				Wave = new ArcadeMode_Wave(300, ModUtils.ToSecond(60), 15, 100);
 				Wave.RandomizeChoose = true;
-				Wave.Set_NPCpool([NPCID.FireImp, NPCID.LavaSlime, NPCID.Demon, NPCID.Lavabat, NPCID.RedDevil]);
+				Wave.Set_NPCpool([NPCID.FireImp, NPCID.LavaSlime, NPCID.Demon, NPCID.Lavabat, NPCID.RedDevil, NPCID.HellArmoredBones, NPCID.HellArmoredBonesMace, NPCID.HellArmoredBonesSpikeShield, NPCID.HellArmoredBonesSword]);
 				//Add rework Wall of flesh here
 				break;
-			//
+			//Hallow invasion
 			case 56:
+				Wave = new ArcadeMode_Wave(60, ModUtils.ToSecond(15), 15, 15);
+				Wave.Set_NPCpool([NPCID.QueenSlimeMinionBlue, NPCID.QueenSlimeMinionPink, NPCID.QueenSlimeMinionPurple]);
+				Wave.Set_RareNPCpool([NPCID.RainbowSlime, NPCID.Pinky, NPCID.ShimmerSlime], .1f);
 				break;
 			case 57:
+				Wave = new ArcadeMode_Wave(60, ModUtils.ToSecond(15), 15, 30);
+				Wave.Set_NPCpool([NPCID.QueenSlimeMinionBlue, NPCID.QueenSlimeMinionPink, NPCID.QueenSlimeMinionPurple]);
+				Wave.Set_RareNPCpool([NPCID.RainbowSlime, NPCID.Pinky, NPCID.ShimmerSlime], .1f);
 				break;
 			case 58:
+				Wave = new ArcadeMode_Wave(60, ModUtils.ToSecond(15), 15, 30);
+				Wave.Set_NPCpool([NPCID.QueenSlimeMinionBlue, NPCID.QueenSlimeMinionPink, NPCID.QueenSlimeMinionPurple]);
+				Wave.Set_RareNPCpool([NPCID.RainbowSlime, NPCID.Pinky, NPCID.ShimmerSlime], .1f);
 				break;
 			case 59:
+				Wave = new ArcadeMode_Wave(60, ModUtils.ToSecond(30), 15, 60);
+				Wave.Set_NPCpool([NPCID.QueenSlimeMinionBlue, NPCID.QueenSlimeMinionPink, NPCID.QueenSlimeMinionPurple]);
+				Wave.Set_RareNPCpool([NPCID.RainbowSlime, NPCID.Pinky, NPCID.ShimmerSlime], .1f);
 				break;
 			case 60:
+				Wave = new ArcadeMode_Wave(300, ModUtils.ToSecond(60), 15, 100);
+				Wave.RandomizeChoose = true;
+				Wave.Set_NPCpool([NPCID.QueenSlimeMinionBlue, NPCID.QueenSlimeMinionPink, NPCID.QueenSlimeMinionPurple]);
+				Wave.Set_BossNPC(NPCID.QueenSlimeBoss);
 				break;
+			//bonus stage
+			//King slime and Queen slime together fight
 			case 61:
 				break;
 			case 62:
@@ -419,6 +437,7 @@ public static class ArcadeMode_Database {
 				break;
 			case 65:
 				break;
+			//Mechanical invasion
 			case 66:
 				break;
 			case 67:
@@ -429,6 +448,7 @@ public static class ArcadeMode_Database {
 				break;
 			case 70:
 				break;
+			//Jungle part 2
 			case 71:
 				break;
 			case 72:
@@ -439,6 +459,7 @@ public static class ArcadeMode_Database {
 				break;
 			case 75:
 				break;
+			//The sun people
 			case 76:
 				break;
 			case 77:
@@ -449,6 +470,7 @@ public static class ArcadeMode_Database {
 				break;
 			case 80:
 				break;
+			//The ocean raid Duke fishron
 			case 81:
 				break;
 			case 82:
@@ -458,6 +480,48 @@ public static class ArcadeMode_Database {
 			case 84:
 				break;
 			case 85:
+				break;
+			//Boss light kingdom raid Empress of Light
+			case 86:
+				break;
+			case 87:
+				break;
+			case 88:
+				break;
+			case 89:
+				break;
+			case 90:
+				break;
+			//The moon cult raid 3
+			case 91:
+				break;
+			case 92:
+				break;
+			case 93:
+				break;
+			case 94:
+				break;
+			case 95:
+				break;
+			// Celestial invasion
+			case 96:
+				//Pillar one
+				break;
+			case 97:
+				//Pillar two
+				break;
+			case 98:
+				//Pillar three
+				break;
+			case 99:
+				//Pillar 4
+				break;
+			case 100:
+				//You think this is over ??? 
+				// All 4 pillar and endurance battle
+				break;
+			case 101:
+				//Moon lord decend
 				break;
 		}
 		return Wave;

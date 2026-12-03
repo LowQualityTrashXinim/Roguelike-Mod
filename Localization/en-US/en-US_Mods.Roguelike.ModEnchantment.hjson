@@ -914,12 +914,18 @@ BloodRainBow.Description:
 	Hitting enemy with item will shoot 3 blood arrows
 	(Note: blood arrow deal 85% weapon damage)
 	'''
-DirtBlock.Description:
+Seedler.Description:
 	'''
-	Increases player defense by 10 when held
-	Every 5s, shoot out a ring of 12 dirt blocks that deal 20 damage
-	Will activate every On Hit NPC With Projectile enchantment effect of this weapon 
-	( Only the Dirt Projectile will activate above effect )
+	Shoot out exploding seedler nut (CD: 3s)
+	If weapon has "Sword" and deal melee damage :
+	[-] The above effect is ignored
+	[+] Shoot out exploding seedler nut every swing
+	Exploding seedler nut deal 100% weapon damage + 10
+	'''
+PaladinHammer.Description:
+	'''
+	Striking enemy have 25% chance to do a coordinated attack
+	The paladin will deal 2x strike damage (CD: 5s)
 	'''
 DeathSickle.Description:
 	'''
@@ -1421,4 +1427,11 @@ SpiritFlame.Description:
 	Every 3 shoot, spawn in a spirit flame near player deal 100% weapon damage
 	If a enemy is nearby, the spirit flame will automatically be spawned every 3s
 	Spirit flame spawned naturally deal 150% weapon damage + 20 damage
+	'''
+DirtBlock.Description:
+	'''
+	Increases player defense by 10 when held
+	Every 5s, shoot out a ring of 12 dirt blocks that deal 20 damage
+	Will activate every On Hit NPC With Projectile enchantment effect of this weapon 
+	( Only the Dirt Projectile will activate above effect )
 	'''

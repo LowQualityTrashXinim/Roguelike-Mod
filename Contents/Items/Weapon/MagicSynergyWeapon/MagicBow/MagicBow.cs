@@ -13,7 +13,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace Roguelike.Contents.Items.Weapon.UnfinishedItem;
+namespace Roguelike.Contents.Items.Weapon.MagicSynergyWeapon.MagicBow;
 internal class MagicBow : SynergyModItem {
 	public override string Texture => ModUtils.GetTheSameTextureAsEntity<DiamondBow>();
 	public override void Synergy_SetStaticDefaults() {
@@ -130,7 +130,7 @@ public class MagicBowShootType1 : MagicBowProjectile_Base {
 	}
 	float Counter1 = 0;
 	public override void OnSpawn(IEntitySource source) {
-		Player player = Main.player[Projectile.owner];
+		var player = Main.player[Projectile.owner];
 		Projectile.timeLeft = player.itemAnimationMax;
 		Counter1 = Projectile.timeLeft / Projectile.ai[0];
 		Projectile.ai[1] = Projectile.ai[0];
@@ -181,7 +181,7 @@ internal class MagicBowProjectile2 : MagicBowProjectile_Base {
 				}
 				if (Projectile.ai[1] % 400 == 0) {
 					for (int q = 0; q < 100; q++) {
-						Dust dust = Dust.NewDustDirect(Projectile.Center, 0, 0, (int)GemType,
+						var dust = Dust.NewDustDirect(Projectile.Center, 0, 0, (int)GemType,
 					Projectile.velocity.X * Main.rand.NextFloat(-1.25f, -0.5f),
 					Projectile.velocity.Y * Main.rand.NextFloat(-1.25f, -0.5f));
 						dust.noGravity = true;
@@ -195,7 +195,7 @@ internal class MagicBowProjectile2 : MagicBowProjectile_Base {
 		if (++Projectile.ai[1] >= 200 || Projectile.Center.IsCloseToPosition(toPlayerMousePos, 175)) {
 			Projectile.velocity *= .97f;
 			if (++Projectile.ai[0] >= 20) {
-				Projectile proj = Projectile.NewProjectileDirect(Projectile.GetSource_FromAI(), Projectile.Center, Vector2.One.RotatedBy(MathHelper.ToRadians(Projectile.timeLeft)) * 3, ModContent.ProjectileType<MagicBowProjectile>(), Projectile.damage, Projectile.knockBack, Projectile.owner, ai2: GemType);
+				var proj = Projectile.NewProjectileDirect(Projectile.GetSource_FromAI(), Projectile.Center, Vector2.One.RotatedBy(MathHelper.ToRadians(Projectile.timeLeft)) * 3, ModContent.ProjectileType<MagicBowProjectile>(), Projectile.damage, Projectile.knockBack, Projectile.owner, ai2: GemType);
 				proj.penetrate = 2;
 				proj.maxPenetrate = 2;
 				Projectile.ai[0] = 0;
@@ -204,9 +204,9 @@ internal class MagicBowProjectile2 : MagicBowProjectile_Base {
 	}
 	public override bool PreDraw(ref Color lightColor) {
 		Main.instance.LoadProjectile(Type);
-		Texture2D texture = TextureAssets.Projectile[Type].Value;
-		Vector2 drawpos = Projectile.Center - Main.screenPosition;
-		Vector2 origin = texture.Size() * .5f;
+		var texture = TextureAssets.Projectile[Type].Value;
+		var drawpos = Projectile.Center - Main.screenPosition;
+		var origin = texture.Size() * .5f;
 		lightColor = Projectile.GetAlpha(lightColor);
 		Main.EntitySpriteDraw(texture, drawpos, null, lightColor, Projectile.rotation, origin, Projectile.scale, SpriteEffects.None);
 		Projectile.DrawTrail(lightColor, 0.01f);
@@ -267,9 +267,9 @@ internal class MagicBowProjectile : MagicBowProjectile_Base {
 	}
 	public override bool PreDraw(ref Color lightColor) {
 		Main.instance.LoadProjectile(Type);
-		Texture2D texture = TextureAssets.Projectile[Type].Value;
-		Vector2 drawpos = Projectile.Center - Main.screenPosition;
-		Vector2 origin = texture.Size() * .5f;
+		var texture = TextureAssets.Projectile[Type].Value;
+		var drawpos = Projectile.Center - Main.screenPosition;
+		var origin = texture.Size() * .5f;
 		lightColor = Projectile.GetAlpha(lightColor);
 		Main.EntitySpriteDraw(texture, drawpos, null, lightColor, Projectile.rotation, origin, Projectile.scale, SpriteEffects.None);
 		Projectile.DrawTrail(lightColor, 0.01f);
@@ -539,7 +539,7 @@ internal class MagicBow_RubyGem : ModProjectile {
 		}
 	}
 	public bool CheckNearByProjectile() {
-		foreach (Projectile projectile in Main.ActiveProjectiles) {
+		foreach (var projectile in Main.ActiveProjectiles) {
 			if (projectile.type == ModContent.ProjectileType<MagicBowProjectile>()) {
 				if (Projectile.Center.IsCloseToPosition(projectile.Center, 30)) {
 					return true;
@@ -582,8 +582,8 @@ internal class MagicBow_DiamondGem : ModProjectile {
 	public override void AI() {
 		Projectile.velocity *= .98f;
 		if (Projectile.timeLeft <= 100 && Projectile.timeLeft % 20 == 0) {
-			Vector2 vel = (oldPos - Projectile.Center).SafeNormalize(Vector2.Zero) * 3;
-			Projectile proj = Projectile.NewProjectileDirect(Projectile.GetSource_FromAI(), Projectile.Center, vel, ModContent.ProjectileType<MagicBowProjectile>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
+			var vel = (oldPos - Projectile.Center).SafeNormalize(Vector2.Zero) * 3;
+			var proj = Projectile.NewProjectileDirect(Projectile.GetSource_FromAI(), Projectile.Center, vel, ModContent.ProjectileType<MagicBowProjectile>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
 			proj.extraUpdates += 10;
 		}
 		if (Main.rand.NextBool(5)) {

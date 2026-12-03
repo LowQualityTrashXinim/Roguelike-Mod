@@ -10,8 +10,7 @@ using Roguelike.Texture;
 using Roguelike.Common.Utils;
 
 namespace Roguelike.Contents.Items.Weapon;
-
-class RisingStar : ModItem {
+public class RisingStar : ModItem {
 	public override string Texture => ModUtils.GetVanillaTexture<Item>(ItemID.PhoenixBlaster);
 	public override void SetDefaults() {
 		Item.BossRushDefaultRange(32, 32, 30, 3, 18, 18, ItemUseStyleID.Shoot, ProjectileID.Bullet, 1, true, AmmoID.Bullet);

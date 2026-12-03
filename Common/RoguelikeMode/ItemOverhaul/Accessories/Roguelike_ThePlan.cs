@@ -36,27 +36,22 @@ public class Roguelike_ThePlan_ModPlayer : ModPlayer {
 	public Point Timer_1 = new Point(0, 0);
 	public Point Timer_2 = new Point(0, 0);
 	public override void UpdateEquips() {
+		if (!ThePlan) {
+			return;
+		}
 		if (Timer_1.X > 0) {
 			Player.ModPlayerStats().Rapid_LifeRegen += 1;
 		}
+		if (Timer_2.X > 0) {
+			Player.ModPlayerStats().TakenDamage -= .6f;
+		}
 		if (!Player.IsHealthAbovePercentage(.5f) && Timer_1.Y <= 0) {
-			Timer_1.X = ModUtils.ToSecond(10);
+			Timer_1.X = ModUtils.ToSecond(5);
 			Timer_1.Y = ModUtils.ToSecond(30);
 		}
 		if (!Player.IsHealthAbovePercentage(.2f) && Timer_2.Y <= 0) {
 			Timer_2.X = ModUtils.ToSecond(15);
 			Timer_2.Y = ModUtils.ToSecond(30);
-		}
-	}
-	public override void ModifyHitByNPC(NPC npc, ref Player.HurtModifiers modifiers) {
-		Modify(ref modifiers);
-	}
-	public override void ModifyHitByProjectile(Projectile proj, ref Player.HurtModifiers modifiers) {
-		Modify(ref modifiers);
-	}
-	private void Modify(ref Player.HurtModifiers modifiers) {
-		if (Timer_2.X > 0) {
-			modifiers.SourceDamage -= .6f;
 		}
 	}
 }

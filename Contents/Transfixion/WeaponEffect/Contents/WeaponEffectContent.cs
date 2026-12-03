@@ -92,6 +92,43 @@ public class Effect16 : WeaponEffect {
 		crit += 40;
 	}
 }
+public class Effect17 : WeaponEffect {
+	public override void ModifyWeaponDamage(Player player, Item item, ref StatModifier damage) {
+		if (item.DamageType == DamageClass.Melee)
+			damage += .4f;
+	}
+	public override void ModifyWeaponCrit(Player player, Item item, ref float crit) {
+		if (item.DamageType == DamageClass.Melee)
+			crit += 12;
+	}
+}
+public class Effect18 : WeaponEffect {
+	public override void ModifyWeaponDamage(Player player, Item item, ref StatModifier damage) {
+		if (item.DamageType == DamageClass.Ranged)
+			damage += .4f;
+	}
+	public override void ModifyWeaponCrit(Player player, Item item, ref float crit) {
+		if (item.DamageType == DamageClass.Ranged)
+			crit += 12;
+	}
+}
+public class Effect19 : WeaponEffect {
+	public override void ModifyWeaponDamage(Player player, Item item, ref StatModifier damage) {
+		if (item.DamageType == DamageClass.Magic)
+			damage += .4f;
+	}
+	public override void ModifyWeaponCrit(Player player, Item item, ref float crit) {
+		if (item.DamageType == DamageClass.Magic)
+			crit += 12;
+	}
+}
+public class Effect20 : WeaponEffect {
+	public override void ModifyWeaponDamage(Player player, Item item, ref StatModifier damage) {
+		if (item.DamageType == DamageClass.Summon)
+			damage += 1f;
+	}
+}
+
 public class WeaponEffectPlayer : ModPlayer {
 	public bool Effect4 = false;
 	public int Effect5 = 0;

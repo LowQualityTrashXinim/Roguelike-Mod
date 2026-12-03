@@ -9,7 +9,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace Roguelike.Contents.Items.Weapon.UnfinishedItem;
+namespace Roguelike.Contents.Items.Weapon.MeleeSynergyWeapon.UselesslyComplicated;
 internal class UselesslyComplicated : SynergyModItem {
 	public override void Synergy_SetStaticDefaults() {
 		SynergyBonus_System.Add_SynergyBonus(Type, ItemID.ZapinatorOrange, $"[i:{ItemID.ZapinatorOrange}] All of the effects is double");
@@ -52,7 +52,7 @@ public class UselesslyComplicated_ModPlayer : ModPlayer {
 		if (useless < 1) {
 			return;
 		}
-		PlayerStatsHandle handler = Player.ModPlayerStats();
+		var handler = Player.ModPlayerStats();
 		handler.Chance_ToInstantKill += .01f * useless;
 		handler.UpdateDefenseBase.Base += 1 * useless;
 		handler.UpdateHPRegen.Base += 1 * useless;

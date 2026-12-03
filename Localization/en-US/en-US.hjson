@@ -278,7 +278,7 @@ Mods: {
 				If enemy successfully mutated. they will roll again at half that chance again and again until fail.
 				Only none-boss and none-friendly NPC can gain mutation and they can have unlimited amount
 				of mutation.
-				
+
 				Mutation NPC are overall extremely dangerous but there are mutation class that are 
 				much more dangerous than the rest. We classified mutation into 2 types :
 
@@ -886,6 +886,8 @@ Mods: {
 			Roguelike_Trident_ThrownProjectile.DisplayName: Roguelike_ Trident_ Thrown Projectile
 			Roguelike_DeathSickle_SoulProjectile.DisplayName: Roguelike_ Death Sickle_ Soul Projectile
 			ArcadeMode_SpawnBoss_Projectile.DisplayName: Arcade Mode_ Spawn Boss_ Projectile
+			UnendingMelody_ModProjectile.DisplayName: Unending Melody_ Mod Projectile
+			Enchantment_PaladinHammer.DisplayName: Enchantment_ Paladin Hammer
 		}
 
 		NPCs: {
@@ -924,6 +926,7 @@ Mods: {
 			GhostWeapon1.DisplayName: Ghost Weapon1
 			Jerry.DisplayName: Jerry
 			Jerry_Segment.DisplayName: Jerry_ Segment
+			MachineGun.DisplayName: Machine Gun
 		}
 
 		Items: {
@@ -3130,7 +3133,7 @@ Mods: {
 					'''
 			}
 
-			UnendingMelody:	{
+			UnendingMelody: {
 				DisplayName: Unending melody
 				Tooltip:
 					'''
@@ -3146,7 +3149,7 @@ Mods: {
 					Phantom minion: 
 					Phantom minion from this weapon dynamically adjusted damage, crit chacne and crit dmg.
 					The phantom minion will attack at where your cursor are.
-					
+
 					After a cycle of attack ( 4 attack chain ) :
 					You will also gain "Melody of peace" and "Melody of tragedy"
 					If during all of your attack, you haven't taken a hit, you instead gain "Melody of harmony"
@@ -3302,11 +3305,6 @@ Mods: {
 					Upon getting hit, increases 25% damage and critical strike chance for short duration
 					But decreases your defenses by 15% and your regeneration by 5%
 					'''
-			}
-
-			ExampleWhip: {
-				DisplayName: Example Whip
-				Tooltip: ""
 			}
 
 			Augmentation: {
@@ -3562,6 +3560,44 @@ Mods: {
 				Tooltip: ""
 			}
 
+			ScrollOfLifeStealAura: {
+				DisplayName: Scroll Of Life Steal
+				Tooltip:
+					'''
+					Create a small aura of life steal
+					The aura last for 1 minute
+					While in aura, grant 10% life steal
+					There can only be 1 aura of life steal at all time
+					'''
+			}
+
+			ScrollOfEmpowermentAura: {
+				DisplayName: (A)Scroll of Empowerment
+				Tooltip:
+					'''
+					Create a small aura of empowerment
+					The aura last for 2 minutes
+					While in aura, grant the following:
+					10% damage, 20% critical strike damage, 5% critical chance
+					There can only be 1 aura of empowerment at all time
+					'''
+			}
+
+			ScrollOfIronfleshAura: {
+				DisplayName: (A)Scroll of Iron flesh
+				Tooltip:
+					'''
+					Create a big aura that harden your flesh
+					The aura last for 2 minutes
+					While in the aura, grant the following effect:
+					[+] Taken damage will be stored into a damage pool.
+					[+] You will receive 50% less taken damage.
+					[+] After reaching 10k damage in damage pool, the aura automatically ended.
+					There can only be 1 aura of iron flesh at all time.
+					Starting new aura will reset the damage pool
+					'''
+			}
+
 			ArcadeModeActivation: {
 				DisplayName: Arcade Mode Activation
 				Tooltip: ""
@@ -3574,6 +3610,11 @@ Mods: {
 
 			SpoilsSpecificBag: {
 				DisplayName: Spoils Specific Bag
+				Tooltip: ""
+			}
+
+			ScrollOfIronFleshAura: {
+				DisplayName: Scroll Of Iron Flesh Aura
 				Tooltip: ""
 			}
 		}
@@ -4958,6 +4999,21 @@ Mods: {
 				DisplayName: Essence Of Kindness
 				Description: Mods.Roguelike.Buffs.EssenceOfKindness.Description
 			}
+
+			DeathTouch_Debuff: {
+				DisplayName: Death Touch_ Debuff
+				Description: Mods.Roguelike.Buffs.DeathTouch_Debuff.Description
+			}
+
+			Omega_Protection: {
+				DisplayName: Omega_ Protection
+				Description: Mods.Roguelike.Buffs.Omega_Protection.Description
+			}
+
+			Weakening_Debuff: {
+				DisplayName: Weakening_ Debuff
+				Description: Mods.Roguelike.Buffs.Weakening_Debuff.Description
+			}
 		}
 
 		Configs: {
@@ -5127,26 +5183,30 @@ Mods: {
 				Name: Tanky
 				Desc: Target gain extra 500% health, 100 defenses and 20% damage reduction
 			}
+
 			Ninja: {
 				Name: Ninja
-				Desc: 
+				Desc:
 					'''
 					Have 50% to deal 4x damage
 					Have 50% to dodge an attack			
 					'''
 			}
+
 			Sandbag: {
 				Name: Sandbag
 				Desc: Target gain 1000% more health
 			}
+
 			Super: {
 				Name: Super
-				Desc: 
+				Desc:
 					'''
 					Target deal 75% more damage
 					And gain 50% damage reduction
 					'''
 			}
+
 			Empowered: {
 				Name: Empowered
 				Desc:
@@ -5158,52 +5218,58 @@ Mods: {
 					and 50 defenses
 					'''
 			}
+
 			Deadly: {
 				Name: Deadly
 				Desc: Target gain 100% more damage
 			}
+
 			ExtraDeadly: {
 				Name: Extra deadly
 				Desc: Target gain 300% more damage
 			}
+
 			Vampiric: {
 				Name: Vampiric
 				Desc: Target gain ability to life steal on contact damage
 			}
+
 			DeathTouch: {
 				Name: Death Touch
-				Desc: 
-				'''
-				When dealing direct damage to player :
-				If player's health exceed 100
-				immediately set it to 1 and player gain a debuff 
-				that make player take extra 1000% damage from any source 
-				( beside DoT ) for 5s
-				'''
-			}
-			Energetic: {
-				Name: Energetic 
 				Desc:
-				'''
-				Target gain 1 extra update, 
-				resulting in 100% move speed and 100% attack speed, 
-				however debuff last 50% less but also DoT is 100% more effective
-				'''
+					'''
+					When dealing direct damage to player :
+					If player's health exceed 100
+					immediately set it to 1 and player gain a debuff 
+					that make player take extra 1000% damage from any source 
+					( beside DoT ) for 5s
+					'''
 			}
+
+			Energetic: {
+				Name: Energetic
+				Desc:
+					'''
+					Target gain 1 extra update, 
+					resulting in 100% move speed and 100% attack speed, 
+					however debuff last 50% less but also DoT is 100% more effective
+					'''
+			}
+
 			Omega: {
 				Name: Omega
 				Desc:
-				'''
-				"You can't come up with enough rotten things to say about this mutation"
-				- Periodically gain 1 - 2s of immunity frame after being hit or hitting player
-				- Have 30% to completely teleport dodge a attack
-				- On hit, reduce damage taken by 40% to 90%
-				- When below 30%, 10% health, heal 90% of health back
-				- When at 50%,30%,15% health, gain regeneration ability
-				- Have 1 in 10 chance to gain protection which reduce incoming damage by 90% for 10s
-				- Increases maximum life by 500% and 30% percentage damage
-				- Immunity to most debuff
-				'''
+					'''
+					"You can't come up with enough rotten things to say about this mutation"
+					- Periodically gain 1 - 2s of immunity frame after being hit or hitting player
+					- Have 30% to completely teleport dodge a attack
+					- On hit, reduce damage taken by 40% to 90%
+					- When below 30%, 10% health, heal 90% of health back
+					- When at 50%,30%,15% health, gain regeneration ability
+					- Have 1 in 10 chance to gain protection which reduce incoming damage by 90% for 10s
+					- Increases maximum life by 500% and 30% percentage damage
+					- Immunity to most debuff
+					'''
 			}
 		}
 	}

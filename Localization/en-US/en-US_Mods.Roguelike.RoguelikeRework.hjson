@@ -377,7 +377,7 @@ PocketMirror:
 ThePlan:
 	'''
 	When below 50% hp:
-	[+] Gain a status grant 1 rapid regeneration for 10s
+	[+] Gain a status grant 1 rapid regeneration for 5s
 	When below 20% hp:
 	[+] Gain a status that reduce damage taken by 60% for 15s
 	Whenever any of the status is grant, a 30s cool down is given after duration ended

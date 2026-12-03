@@ -312,6 +312,13 @@ the builder input.
 966/ Neo Dynamite now mine based on your pick power.
 967/ Removed ai generate hue code and replaced it with actual code wrote by human.
 finally, a good change don't you agree ?
+968/ Added Scroll of life steal aura, Scroll of Empowerment Aura and Scroll of Iron Flesh Aura.
+969/ Added Seedler and Paladin Hammer enchantment.
+970/ Fixed uncontrollable healing caused by The Plan.
+971/ Fixed NPC random bleed feature.
+972/ Added Machine Gun Turret enemy.
+973/ Added 2 new command for the mod, more will be added more.
+974/ Added 4 new weapon effect.
 
 Version 0.0.1:
 1/ Ported the mod into a new repository.

@@ -61,6 +61,7 @@ public class DeathTouch : ModMutation {
 		}
 	}
 	public class DeathTouch_Debuff : ModBuff {
+		public override string Texture => ModTexture.EMPTYDEBUFF;
 		public override void SetStaticDefaults() {
 			this.BossRushSetDefaultDeBuff();
 		}
@@ -243,6 +244,7 @@ public class Omega : ModMutation {
 		return true;
 	}
 	public class Omega_Protection : ModBuff {
+		public override string Texture => ModTexture.EMPTYBUFF;
 		public override void SetStaticDefaults() {
 			this.BossRushSetDefaultBuff();
 		}
