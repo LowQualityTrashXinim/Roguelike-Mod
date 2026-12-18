@@ -1127,9 +1127,6 @@ public class PlayerStatsHandleSystem : ModSystem {
 
 	private int HitModifiers_GetDamage(On_NPC.HitModifiers.orig_GetDamage orig, ref NPC.HitModifiers self, float baseDamage, bool crit, bool damageVariation, float luck) {
 		int fixedDamage = 0;
-		if (self.FinalDamage.Flat > 0) {
-			fixedDamage = (int)self.FinalDamage.Flat;
-		}
 		int damage = orig(ref self, baseDamage, crit, damageVariation, luck) + fixedDamage;
 		return damage;
 	}

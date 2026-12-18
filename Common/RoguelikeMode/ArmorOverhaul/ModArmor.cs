@@ -247,6 +247,9 @@ public abstract class ModArmorSet : ModType {
 	public override sealed void SetStaticDefaults() {
 	}
 	public override sealed bool Equals(object obj) {
+		if (obj == null) {
+			return false;
+		}
 		return obj.ToString() == ToString();
 	}
 
