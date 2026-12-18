@@ -927,6 +927,43 @@ PaladinHammer.Description:
 	Striking enemy have 25% chance to do a coordinated attack
 	The paladin will deal 2x strike damage (CD: 5s)
 	'''
+TheHorsemansBlade.Description:
+	'''
+	Striking enemy with item spawn a offscreen pumpkin spirit (CD: 1s)
+	Striking enemy with projectile spawn a offscreen pumpkin spirit (CD: 3s)
+	[-] Pumpkin spirit is exception to above rule
+	Critical strike enemy will instantly refresh the cool down of both effect
+	'''
+ChristmasTreeSword.Description:
+	'''
+	After striking enemy 10 times with item: (CD: 1s)
+	[+] Shoot out 5 star ornament projectiles in a direction of a star deal 100% weapon damage
+	After striking enemy 15 times with projectile:
+	[+] Shoout out a star ornament projectile at the directin of the cursor deal 100% weapon damage
+	If projectile dealt more than 1000 damage, projectile effect happen regardless of condition.
+	'''
+InfluxWaver.Description:
+	'''
+	Attacking with item create a influx beam dealing 100% weapon damage
+	Shooting projectile create multiple influx beams dealing 100% weapon damage (CD: 5s)
+	'''
+TerraBlade.Description:
+	'''
+	Your weapon deal additional strike deal 100% true damage (CD: 1s)
+	All of your hit is follow with terra strike dealing fixed 75 damage
+	If weapon is [i:757]:
+	[=] Above effect is replaced with the following:
+	[+] Increases weapon attack speed by 50%
+	[+] Shoot out burst of terra beam dealing 45% weapon damage.
+	[+] For every 25th attack, releases terra strike toward cursor
+	dealing 100% weapon damage for 3s
+	'''
+StarWrath.Description:
+	'''
+	Every attack is accompany with star wrath dealing 100% damage
+	Every 10th attacks, a super star wrath fall down toward cursor 
+	dealing 1000 damage + 1000% weapon damage
+	'''
 DeathSickle.Description:
 	'''
 	Increases critical strike damage by 50%

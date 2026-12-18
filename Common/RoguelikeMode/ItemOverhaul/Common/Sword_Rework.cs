@@ -89,6 +89,7 @@ internal class Sword_Rework : GlobalItem {
 			case ItemID.AntlionClaw:
 			case ItemID.StarWrath:
 			case ItemID.Meowmere:
+			case ItemID.TerraBlade:
 				global.SwingType = BossRushUseStyle.Swipe;
 				global.UseSwipeTwo = true;
 				item.useTurn = false;

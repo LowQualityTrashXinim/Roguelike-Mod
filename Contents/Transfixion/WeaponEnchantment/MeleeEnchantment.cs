@@ -16,6 +16,7 @@ using System.Collections.Generic;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.GameContent;
+using Terraria.GameContent.Drawing;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -2228,24 +2229,183 @@ public class PaladinHammer : ModEnchantment {
 		}
 	}
 }
-public class TheHorsemanBlade : ModEnchantment {
+public class TheHorsemansBlade : ModEnchantment {
 	public override void SetDefaults() {
 		ItemIDType = ItemID.TheHorsemansBlade;
+	}
+	public override void UpdateHeldItem(int index, Item item, EnchantmentGlobalItem globalItem, Player player) {
+		globalItem.Item_Counter1[index] = ModUtils.CountDown(globalItem.Item_Counter1[index]);
+		globalItem.Item_Counter2[index] = ModUtils.CountDown(globalItem.Item_Counter2[index]);
+	}
+	public override void OnHitNPCWithItem(int index, Player player, EnchantmentGlobalItem globalItem, Item item, NPC target, NPC.HitInfo hit, int damageDone) {
+		if (hit.Crit) {
+			globalItem.Item_Counter1[index] = 0;
+			globalItem.Item_Counter2[index] = 0;
+		}
+		if (globalItem.Item_Counter1[index] <= 0) {
+			globalItem.Item_Counter1[index] = PlayerStatsHandle.WE_CoolDown(player, 60);
+			Vector2 spawnPos = player.Center + Main.rand.NextVector2RectangleEdge(1500, 1000);
+			Vector2 vel = (player.Center - spawnPos).SafeNormalize(Vector2.Zero) * 9;
+			Projectile.NewProjectile(player.GetSource_ItemUse(item), spawnPos, vel, ProjectileID.FlamingJack, player.GetWeaponDamage(item), item.knockBack, player.whoAmI);
+		}
+	}
+	public override void OnHitNPCWithProj(int index, Player player, EnchantmentGlobalItem globalItem, Projectile proj, NPC target, NPC.HitInfo hit, int damageDone) {
+		if (hit.Crit) {
+			globalItem.Item_Counter1[index] = 0;
+			globalItem.Item_Counter2[index] = 0;
+		}
+		if (globalItem.Item_Counter2[index] <= 0 && proj.Check_ItemTypeSource(player.HeldItem.type) && !proj.minion && proj.type != ProjectileID.FlamingJack) {
+			globalItem.Item_Counter2[index] = PlayerStatsHandle.WE_CoolDown(player, 180);
+			Item item = player.HeldItem;
+			Vector2 spawnPos = player.Center + Main.rand.NextVector2RectangleEdge(1500, 1000);
+			Vector2 vel = (player.Center - spawnPos).SafeNormalize(Vector2.Zero) * 9;
+			Projectile.NewProjectile(player.GetSource_ItemUse(item), spawnPos, vel, ProjectileID.FlamingJack, player.GetWeaponDamage(item), item.knockBack, player.whoAmI);
+		}
 	}
 }
 public class ChristmasTreeSword : ModEnchantment {
 	public override void SetDefaults() {
 		ItemIDType = ItemID.ChristmasTreeSword;
 	}
+	public override void UpdateHeldItem(int index, Item item, EnchantmentGlobalItem globalItem, Player player) {
+		globalItem.Item_Counter1[index] = ModUtils.CountDown(globalItem.Item_Counter1[index]);
+	}
+	public override void OnHitNPCWithItem(int index, Player player, EnchantmentGlobalItem globalItem, Item item, NPC target, NPC.HitInfo hit, int damageDone) {
+		if (globalItem.Item_Counter1[index] <= 0) {
+			globalItem.Item_Counter1[index] = PlayerStatsHandle.WE_CoolDown(player, 60);
+			if (++globalItem.Item_Counter1[index] >= 10) {
+				globalItem.Item_Counter1[index] -= 10;
+				Vector2 spawnPos = player.Center;
+				Vector2 vel = -Vector2.UnitY * 4;
+				Projectile.NewProjectile(player.GetSource_ItemUse(item), spawnPos, vel, ProjectileID.OrnamentStar, player.GetWeaponDamage(item), item.knockBack, player.whoAmI);
+				Projectile.NewProjectile(player.GetSource_ItemUse(item), spawnPos, vel.RotatedBy(MathHelper.ToRadians(90)), ProjectileID.OrnamentStar, player.GetWeaponDamage(item), item.knockBack, player.whoAmI);
+				Projectile.NewProjectile(player.GetSource_ItemUse(item), spawnPos, vel.RotatedBy(MathHelper.ToRadians(-90)), ProjectileID.OrnamentStar, player.GetWeaponDamage(item), item.knockBack, player.whoAmI);
+				Projectile.NewProjectile(player.GetSource_ItemUse(item), spawnPos, vel.RotatedBy(MathHelper.ToRadians(120)), ProjectileID.OrnamentStar, player.GetWeaponDamage(item), item.knockBack, player.whoAmI);
+				Projectile.NewProjectile(player.GetSource_ItemUse(item), spawnPos, vel.RotatedBy(MathHelper.ToRadians(-120)), ProjectileID.OrnamentStar, player.GetWeaponDamage(item), item.knockBack, player.whoAmI);
+			}
+		}
+	}
+	public override void OnHitNPCWithProj(int index, Player player, EnchantmentGlobalItem globalItem, Projectile proj, NPC target, NPC.HitInfo hit, int damageDone) {
+		if (!proj.Check_ItemTypeSource(player.HeldItem.type) || proj.minion || proj.type == ProjectileID.OrnamentStar || proj.type == ProjectileID.OrnamentFriendly) {
+			return;
+		}
+		if (hit.Damage >= 1000) {
+			globalItem.Item_Counter1[index] += 14;
+		}
+		if (++globalItem.Item_Counter1[index] >= 15) {
+			globalItem.Item_Counter1[index] -= 15;
+			Item item = player.HeldItem;
+			Vector2 vel = (Main.MouseWorld - player.Center).SafeNormalize(Vector2.Zero) * 15;
+			Projectile.NewProjectile(player.GetSource_ItemUse(item), player.Center, vel, ProjectileID.OrnamentStar, player.GetWeaponDamage(item), item.knockBack, player.whoAmI);
+		}
+	}
 }
 public class InfluxWaver : ModEnchantment {
 	public override void SetDefaults() {
 		ItemIDType = ItemID.InfluxWaver;
 	}
+	public override void UpdateHeldItem(int index, Item item, EnchantmentGlobalItem globalItem, Player player) {
+		globalItem.Item_Counter2[index] = ModUtils.CountDown(globalItem.Item_Counter2[index]);
+	}
+	public override void OnHitNPCWithItem(int index, Player player, EnchantmentGlobalItem globalItem, Item item, NPC target, NPC.HitInfo hit, int damageDone) {
+
+		Vector2 pos = player.Center + Main.rand.NextVector2Circular(100, 100);
+		Vector2 vel = (Main.MouseWorld - pos).SafeNormalize(Vector2.Zero) * Main.rand.NextFloat(14, 17);
+		Projectile.NewProjectile(player.GetSource_ItemUse(item), pos, vel, ProjectileID.InfluxWaver, player.GetWeaponDamage(item), 1, player.whoAmI);
+
+	}
+	public override void OnHitNPCWithProj(int index, Player player, EnchantmentGlobalItem globalItem, Projectile proj, NPC target, NPC.HitInfo hit, int damageDone) {
+		if (globalItem.Item_Counter2[index] <= 0) {
+			globalItem.Item_Counter2[index] = PlayerStatsHandle.WE_CoolDown(player, 300);
+			int length = Main.rand.Next(3, 5);
+			for (int i = 0; i < length; i++) {
+
+				Vector2 pos = player.Center + Main.rand.NextVector2Circular(100, 100);
+				Vector2 vel = (Main.MouseWorld - pos).SafeNormalize(Vector2.Zero) * Main.rand.NextFloat(14, 17);
+				Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), pos, vel, ProjectileID.InfluxWaver, player.GetWeaponDamage(player.HeldItem), 1, player.whoAmI);
+			}
+		}
+	}
 }
 public class TerraBlade : ModEnchantment {
 	public override void SetDefaults() {
 		ItemIDType = ItemID.TerraBlade;
+	}
+	public override void UpdateHeldItem(int index, Item item, EnchantmentGlobalItem globalItem, Player player) {
+		if (item.type == ItemID.TerraBlade) {
+			player.ModPlayerStats().AttackSpeed += .5f;
+			if (globalItem.Item_Counter2[index] > 0) {
+				globalItem.Item_Counter2[index] = ModUtils.CountDown(globalItem.Item_Counter2[index]);
+				if (globalItem.Item_Counter2[index] == 0) {
+					globalItem.Item_Counter1[index] = 0;
+				}
+				if (globalItem.Item_Counter2[index] % 4 == 0) {
+					Vector2 vel = (Main.MouseWorld - player.Center).SafeNormalize(Vector2.Zero) * 52;
+					Projectile.NewProjectile(player.GetSource_ItemUse(item), player.Center, vel.Vector2RotateByRandom(30), ProjectileID.TerraBlade2Shot, player.GetWeaponDamage(item), 1f, player.whoAmI, -1, 10, 0.8f);
+				}
+			}
+		}
+		else {
+			globalItem.Item_Counter1[index] = ModUtils.CountDown(globalItem.Item_Counter1[index]);
+		}
+	}
+	public override void Shoot(int index, Player player, EnchantmentGlobalItem globalItem, Item item, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback) {
+		if (item.type == ItemID.TerraBlade) {
+			globalItem.Item_Counter1[index]++;
+			if (globalItem.Item_Counter1[index] >= 25 && globalItem.Item_Counter2[index] <= 0) {
+				globalItem.Item_Counter2[index] = 180;
+			}
+			int amount = Main.rand.Next(3, 6);
+			for (int i = 0; i < amount; i++) {
+				Vector2 newPos = position.PositionOFFSET(velocity, -100) + Main.rand.NextVector2Circular(100, 100);
+				velocity = (Main.MouseWorld - newPos + Main.rand.NextVector2Circular(30, 30)).SafeNormalize(Vector2.Zero) * velocity.Length();
+				Projectile proj = Projectile.NewProjectileDirect(source, newPos, velocity * Main.rand.NextFloat(.9f, 1.5f), ProjectileID.TerraBeam, (int)(damage * .45f), knockback, player.whoAmI);
+				proj.usesLocalNPCImmunity = true;
+				proj.localNPCHitCooldown = 5;
+			}
+		}
+	}
+	public override void OnHitNPCWithItem(int index, Player player, EnchantmentGlobalItem globalItem, Item item, NPC target, NPC.HitInfo hit, int damageDone) {
+		if (item.type == ItemID.TerraBlade) {
+			return;
+		}
+		ParticleOrchestrator.RequestParticleSpawn(clientOnly: false, ParticleOrchestraType.TerraBlade, new ParticleOrchestraSettings {
+			PositionInWorld = target.Center,
+			MovementVector = Vector2.UnitX * 5
+		});
+		if (globalItem.Item_Counter1[index] <= 0) {
+			NPC.HitModifiers modifier = new();
+			modifier.FinalDamage.Flat += hit.Damage;
+			modifier.FinalDamage = modifier.FinalDamage.CombineWith(player.ModPlayerStats().TrueDamage);
+			modifier.FinalDamage -= 1;
+			NPC.HitInfo trueDamage = modifier.ToHitInfo(hit.Damage, hit.Crit, hit.Knockback);
+			player.StrikeNPCDirect(target, trueDamage);
+			globalItem.Item_Counter1[index] = PlayerStatsHandle.WE_CoolDown(player, 60);
+		}
+	}
+	public override void OnHitNPCWithProj(int index, Player player, EnchantmentGlobalItem globalItem, Projectile proj, NPC target, NPC.HitInfo hit, int damageDone) {
+		if (proj.Check_ItemTypeSource(ItemID.TerraBlade)) {
+			return;
+		}
+		ParticleOrchestrator.RequestParticleSpawn(clientOnly: false, ParticleOrchestraType.TerraBlade, new ParticleOrchestraSettings {
+			PositionInWorld = target.Center,
+			MovementVector = Vector2.UnitX * 5
+		});
+		NPC.HitModifiers fixedMod = new() { DamageType = DamageClass.Default };
+		fixedMod.FinalDamage.Flat += 75;
+		fixedMod.FinalDamage -= 1;
+		NPC.HitInfo fixedDamage = fixedMod.ToHitInfo(0, hit.Crit, hit.Knockback);
+		player.StrikeNPCDirect(target, fixedDamage);
+		if (globalItem.Item_Counter1[index] <= 0) {
+			NPC.HitModifiers modifier = new();
+			modifier.FinalDamage = modifier.FinalDamage.CombineWith(player.ModPlayerStats().TrueDamage);
+			modifier.FinalDamage.Flat += hit.Damage;
+			modifier.FinalDamage -= 1;
+			modifier.SourceDamage -= hit.Damage;
+			NPC.HitInfo trueDamage = modifier.ToHitInfo(0, hit.Crit, hit.Knockback);
+			player.StrikeNPCDirect(target, trueDamage);
+			globalItem.Item_Counter1[index] = PlayerStatsHandle.WE_CoolDown(player, 60);
+		}
 	}
 }
 public class StarWrath : ModEnchantment {
