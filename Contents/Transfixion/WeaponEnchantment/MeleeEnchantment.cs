@@ -10,6 +10,7 @@ using Roguelike.Contents.BuffAndDebuff;
 using Roguelike.Contents.Items.Weapon.MagicSynergyWeapon.AmberBoneSpear;
 using Roguelike.Contents.Items.Weapon.MeleeSynergyWeapon.RelentlessAbomination;
 using Roguelike.Contents.Projectiles;
+using Roguelike.Contents.Transfixion.Artifacts;
 using Roguelike.Texture;
 using System;
 using System.Collections.Generic;
@@ -2412,9 +2413,93 @@ public class StarWrath : ModEnchantment {
 	public override void SetDefaults() {
 		ItemIDType = ItemID.StarWrath;
 	}
+	public override void UpdateHeldItem(int index, Item item, EnchantmentGlobalItem globalItem, Player player) {
+		if (player.ItemAnimationActive && player.ItemAnimationJustStarted) {
+			int length = Main.rand.Next(1, 4);
+			int damage = player.GetWeaponDamage(item);
+			for (int i = 0; i < length; i++) {
+				Vector2 pos = player.Center.Add(0, 1000) + Main.rand.NextVector2Circular(225, 75);
+				Vector2 vel = (Main.MouseWorld + Main.rand.NextVector2Circular(75, 75) - pos).SafeNormalize(Vector2.Zero) * Main.rand.NextFloat(9, 15);
+				Projectile projectile = Projectile.NewProjectileDirect(player.GetSource_ItemUse(item), pos, vel, ProjectileID.StarWrath, damage, 1f, player.whoAmI);
+				projectile.tileCollide = false;
+				projectile.GetGlobalProjectile<RoguelikeGlobalProjectile>().TravelDistanceBeforeKill = 1500;
+				projectile.GetGlobalProjectile<RoguelikeGlobalProjectile>().Force_TimeLeft = 300;
+			}
+			if (globalItem.Item_Counter1[index] <= 0) {
+				damage = player.GetWeaponDamage(item) * 10 + 1000;
+				globalItem.Item_Counter1[index] = PlayerStatsHandle.WE_CoolDown(player, ModUtils.ToSecond(10));
+				Vector2 pos = player.Center.Add(0, 1000) + Main.rand.NextVector2Circular(225, 75);
+				Vector2 vel = (Main.MouseWorld + Main.rand.NextVector2Circular(75, 75) - pos).SafeNormalize(Vector2.Zero) * Main.rand.NextFloat(6, 10);
+				Projectile projectile = Projectile.NewProjectileDirect(player.GetSource_ItemUse(item), pos, vel, ProjectileID.StarWrath, damage, 1f, player.whoAmI);
+				projectile.tileCollide = false;
+				projectile.extraUpdates = 10;
+				projectile.scale = 1.25f;
+				projectile.GetGlobalProjectile<RoguelikeGlobalProjectile>().TravelDistanceBeforeKill = 1500;
+				projectile.GetGlobalProjectile<RoguelikeGlobalProjectile>().Force_TimeLeft = 300;
+			}
+		}
+	}
+	public override void ModifyHitNPCWithProj(int index, Player player, EnchantmentGlobalItem globalItem, Projectile proj, NPC target, ref NPC.HitModifiers modifiers) {
+		if (proj.type == ProjectileID.StarWrath || proj.type == ProjectileID.FallingStar || proj.type == ProjectileID.Starfury || proj.type == ProjectileID.SuperStar) {
+			modifiers.Defense -= 1;
+		}
+	}
 }
 public class Meowmere : ModEnchantment {
 	public override void SetDefaults() {
 		ItemIDType = ItemID.Meowmere;
+	}
+	public override void UpdateHeldItem(int index, Item item, EnchantmentGlobalItem globalItem, Player player) {
+		globalItem.Item_Counter2[index] = ModUtils.CountDown(globalItem.Item_Counter1[index]);
+		if (player.ItemAnimationActive && player.ItemAnimationJustStarted) {
+			if (item.type == ItemID.Meowmere) {
+				int length = Main.rand.Next(1, 5);
+				for (int i = 0; i < length; i++) {
+					Vector2 pos = player.Center.Add(Main.rand.Next(-200, 200), -1000);
+					Vector2 vel = (Main.MouseWorld - pos).SafeNormalize(Vector2.Zero) * Main.rand.NextFloat(9, 14);
+					Projectile.NewProjectile(player.GetSource_ItemUse(item), pos, vel, ProjectileID.Meowmere, player.GetWeaponDamage(item), 1f, player.whoAmI);
+				}
+				return;
+			}
+			if (globalItem.Item_Counter2[index] > 0) {
+				Vector2 vel = (Main.MouseWorld - player.Center).SafeNormalize(Vector2.Zero) * 15;
+				Projectile projectile = Projectile.NewProjectileDirect(player.GetSource_ItemUse(item), player.Center, vel, ProjectileID.Meowmere, player.GetWeaponDamage(item), 1f, player.whoAmI);
+				projectile.DamageType = Roguelike_DamageClass.True;
+				return;
+			}
+			if (++globalItem.Item_Counter1[index] <= 25) {
+				globalItem.Item_Counter1[index] = 0;
+				globalItem.Item_Counter2[index] = ModUtils.ToSecond(5) + player.itemAnimationMax;
+			}
+		}
+	}
+	public override void OnHitNPCWithProj(int index, Player player, EnchantmentGlobalItem globalItem, Projectile proj, NPC target, NPC.HitInfo hit, int damageDone) {
+		if (target.HasBuff<CosmicDream>()) {
+			if (globalItem.Item_Counter2[index] <= 0) {
+				globalItem.Item_Counter2[index] = PlayerStatsHandle.WE_CoolDown(player, 180);
+				Vector2 pos = target.Center + Main.rand.NextVector2CircularEdge(target.width, target.height) * 1.2f;
+				Vector2 vel = (pos - target.Center).SafeNormalize(Vector2.Zero) * Main.rand.NextFloat(5, 9);
+				Projectile.NewProjectile(proj.GetSource_FromThis(), pos, vel, ProjectileID.Meowmere, Math.Max(hit.Damage, 10), 1, player.whoAmI);
+			}
+			return;
+		}
+		if (proj.Check_ItemTypeSource(ItemID.Meowmere) && proj.type == ProjectileID.Meowmere) {
+			globalItem.Item_Counter2[index] = 0;
+			target.AddBuff<CosmicDream>(ModUtils.ToSecond(Main.rand.Next(20, 30)));
+		}
+	}
+	public class CosmicDream : ModBuff {
+		public override string Texture => ModTexture.EMPTYDEBUFF;
+		public override void SetStaticDefaults() {
+			this.BossRushSetDefaultDeBuff();
+		}
+		public override void Update(NPC npc, ref int buffIndex) {
+			for (int i = 0; i < 3; i++) {
+				Dust dust = Dust.NewDustDirect(npc.position, npc.width, npc.height, DustID.RainbowRod);
+				dust.velocity = -npc.velocity + Main.rand.NextVector2Circular(1, 1);
+				dust.scale = Main.rand.NextFloat(.9f, 1.4f);
+			}
+			npc.lifeRegen -= 50;
+		}
 	}
 }

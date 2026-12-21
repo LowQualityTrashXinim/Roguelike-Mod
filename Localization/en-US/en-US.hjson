@@ -203,11 +203,6 @@ Mods: {
 				Not to be confused with damage reduciton
 				Taken damage uses a entirely different calculation and will stack with each other instead of damage reduction
 
-				So if a item that has
-				-30% taken damage
-				combine with
-				+15% damage reduction
-
 				Taken damage is treated as source damage not final damage.
 				Meaning it won't ignore DR or defenses of the player.
 				it does not result in 45% damage reduction

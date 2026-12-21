@@ -960,9 +960,24 @@ TerraBlade.Description:
 	'''
 StarWrath.Description:
 	'''
-	Every attack is accompany with star wrath dealing 100% damage
+	Every attack is accompany with star wraths dealing 100% damage
 	Every 10th attacks, a super star wrath fall down toward cursor 
-	dealing 1000 damage + 1000% weapon damage
+	dealing 1000 damage + 1000% weapon damage (CD: 10s)
+	While held this weapon :
+	[+] Projectile that is fallen star, star fury, super star or star wrath 
+	will ignore 100% enemy's defense
+	'''
+Meowmere.Description:
+	'''
+	After 25th attacks, for the next 5s :
+	[+] Weapon shoot out meowmere projectile dealing 100% true damage.
+	If weapon is [i:3063] :
+	[+] Attack will rain down meowere dealing 100% weapon damage.
+	[+] Meowere projectile inflict "Cosmic dream".
+	"Cosmic dream" debuff make enemy when take damage 
+	from this weapon will release meowere chaotically (CD: 3s)
+	When inflicting "Cosmic dream" on enemy that 
+	doesn't have debuff active, the cool down reset.
 	'''
 DeathSickle.Description:
 	'''

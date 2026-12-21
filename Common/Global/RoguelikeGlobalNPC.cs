@@ -102,7 +102,8 @@ internal class RoguelikeGlobalNPC : GlobalNPC {
 	public StatModifier StatDefense = new StatModifier();
 	/// <summary>
 	/// Use this for uniform debuff scaling<br/>
-	/// Modify it as you would to any other statmodifier as the code within <see cref="RoguelikeGlobalNPC"/> will handle all
+	/// Modify it as you would to any other statmodifier as the code within <see cref="RoguelikeGlobalNPC"/> will handle all<br/>
+	/// It is not necessary to use this always
 	/// </summary>
 	public StatModifier Poison_Inner = StatModifier.Default;
 	Dictionary<string, StatModifier> Poison_Global = new();

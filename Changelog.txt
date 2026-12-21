@@ -320,7 +320,7 @@ finally, a good change don't you agree ?
 973/ Added 2 new command for the mod, more will be added more.
 974/ Added 4 new weapon effect.
 975/ Fixed a bug that can caused the UI to break in character selecting screen.
-976/ Added enchantment ChristmasTreeSword, TheHorsemansBlade, Terra Blade and Influx waver.
+976/ Added enchantment ChristmasTreeSword, TheHorsemansBlade, Terra Blade, Star Wrath, Meowmere and Influx waver.
 977/ Fixed a bug that caused true damage to deal twice the damage.
 
 Version 0.0.1:
